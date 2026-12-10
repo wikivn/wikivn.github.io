@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Privacy Policy for Orbit, an Android quick app launcher by wikivn. Orbit runs on your device, has no server, contains no ads or tracking, and sends only anonymous crash reports and usage statistics. Notification access is optional and off by default.">
+  <meta name="description" content="Privacy Policy for Orbit, an Android quick app launcher by wikivn. Orbit runs on your device and has no server. It shows non-personalised ads from Google AdMob until you buy Orbit Pro, and sends anonymous crash reports and usage statistics. Notification access is optional and off by default.">
   <link rel="canonical" href="https://wikivn.github.io/orbit-privacy/">
   <title>Orbit Privacy Policy — wikivn</title>
   <link rel="icon" href="assets/logo.png">
@@ -27,7 +27,7 @@
       accesses, why it needs that information, and the choices available to you.
     </p>
     <div class="meta">
-      <span><strong>Effective:</strong> October 23, 2026</span>
+      <span><strong>Effective:</strong> December 10, 2026</span>
       <span><strong>Application ID:</strong> co.bubbles</span>
       <span><strong>Publisher:</strong> wikivn</span>
     </div>
@@ -40,8 +40,8 @@
         <span>We operate no server of our own. Your app list and choices of apps never leave your device.</span>
       </div>
       <div class="summary-item">
-        <strong>No ads, no tracking</strong>
-        <span>No advertising and no advertising ID. Only anonymous crash reports and usage statistics, via Google Firebase.</span>
+        <strong>Ads that are not personalised</strong>
+        <span>Google AdMob supplies ads until you buy Orbit Pro. The App cannot read your advertising ID.</span>
       </div>
       <div class="summary-item">
         <strong>On-device processing</strong>
@@ -57,7 +57,7 @@
       </div>
       <div class="summary-item">
         <strong>Nothing that identifies you</strong>
-        <span>Statistics are not linked to your name, email or Google account. Anything personal reaches us only if you email us.</span>
+        <span>Statistics, sent through Google Firebase, are not linked to your name, email or Google account. Anything personal reaches us only if you email us.</span>
       </div>
     </div>
 
@@ -98,13 +98,20 @@
         </p>
         <ul>
           <li>
-            The App contains no advertising and no tracking. It does use
+            Until you buy Orbit Pro, the App shows ads supplied by
+            <strong>Google AdMob</strong>: labelled cards on the home screen and in Settings,
+            once you have had the App for three days, and ads you can choose to watch in
+            exchange for a day of Orbit Pro. They are not personalised. AdMob collects some
+            data from your device to do this. See <a href="#advertising">Advertising</a> below.
+          </li>
+          <li>
+            The App does not track you across apps or websites. It uses
             <strong>Google Firebase</strong> to send us crash reports and anonymous usage
             statistics — how often the App is used, which features and settings are used, and how the
             Pro screen is used — so we can fix bugs and improve the App. These are not linked
             to your name, email or Google account, never include which apps you use, and are
             never used for advertising. See
-            <a href="#advertising">Advertising, crash reports and usage statistics</a> below.
+            <a href="#statistics">Crash reports and usage statistics</a> below.
           </li>
           <li>
             Information about installed apps is used only on your device, to provide
@@ -123,9 +130,11 @@
           </li>
           <li>
             We do not sell your information, and we do not collect your name, email,
-            contacts, location, advertising ID, or the list of apps on your device. Apart from
-            the crash reports and statistics above, the only way anything reaches us is if you
-            choose to email us.
+            contacts, precise location, advertising ID, or the list of apps on your device.
+            Google can estimate an approximate location, such as your country or region, from
+            your IP address. Apart from the crash reports and statistics above, and AdMob’s
+            totals of how ads performed, the only way anything reaches us is if you choose to
+            email us.
           </li>
         </ul>
         <p>
@@ -139,8 +148,8 @@
         <h2>2. Permissions the App requests</h2>
         <p>
           Orbit requests the following. Several are declared by the Google Play Billing
-          Library the App includes in order to sell Orbit Pro, or by Google Firebase, rather
-          than by Orbit’s own code; they are listed here anyway, because they appear on your device’s
+          Library the App includes in order to sell Orbit Pro, by Google Firebase or by Google
+          AdMob, rather than by Orbit’s own code; they are listed here anyway, because they appear on your device’s
           permission screen and you are entitled to know what they are for.
         </p>
         <div class="table-scroll">
@@ -191,8 +200,9 @@
                   <code>WAKE_LOCK</code>
                 </td>
                 <td>
-                  Declared by the Google Play Billing Library and by Google Firebase, which
-                  uses them to send crash reports and usage statistics. See
+                  Declared by the Google Play Billing Library; by Google Firebase, which uses
+                  them to send crash reports and usage statistics; and by Google AdMob, which
+                  uses them to fetch ads until you buy Orbit Pro. See
                   <a href="#network">Network access</a> below.
                 </td>
               </tr>
@@ -212,9 +222,10 @@
         </div>
         <p>Orbit does <strong>not</strong> request <code>QUERY_ALL_PACKAGES</code>.</p>
         <p>
-          Orbit also removes the advertising permissions that Firebase Analytics would
-          otherwise add — the advertising ID (<code>AD_ID</code>), Android’s Privacy Sandbox
-          advertising and attribution permissions, and Google Play’s install-referrer service
+          Orbit also removes the advertising permissions that Firebase Analytics and Google
+          AdMob would otherwise add — the advertising ID (<code>AD_ID</code>), Android’s
+          Privacy Sandbox advertising, attribution and topics permissions, and Google Play’s
+          install-referrer service
           — so the App cannot read your advertising ID or learn which ad or link led you to
           install it.
         </p>
@@ -305,8 +316,8 @@
           </li>
         </ul>
         <p>
-          Orbit does not use notification access for any other purpose, and does not use it
-          in the free tier at all.
+          Orbit does not use notification access for any other purpose, and does not use it at
+          all unless Orbit Pro is active, whether bought or earned for a day by watching ads.
         </p>
       </section>
 
@@ -318,8 +329,10 @@
         </p>
         <p>
           The App does send crash reports and usage statistics to Google Firebase, as
-          described in <a href="#advertising">Advertising, crash reports and usage
-          statistics</a>. Firebase connects to Google’s servers directly.
+          described in <a href="#statistics">Crash reports and usage statistics</a>, and
+          contacts Google AdMob until you buy Orbit Pro, as described in
+          <a href="#advertising">Advertising</a>. Firebase and AdMob connect to Google’s
+          servers directly.
         </p>
         <p>
           The <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code> and
@@ -371,7 +384,8 @@
           <strong>What the statistics record.</strong> When you open the Pro screen, try to
           buy or restore Pro, or reach a free-tier limit, the usage statistics record that it
           happened, which plan you chose, whether it succeeded, was cancelled or is pending,
-          and which limit was reached. Firebase Analytics also records Google Play purchases
+          and which limit was reached. When you ask to watch an ad, they record that you did
+          and whether it was finished, closed early or not available. Firebase Analytics also records Google Play purchases
           automatically: the product, its price and currency. Whether Pro is active is
           attached to the statistics as a yes-or-no property. None of this includes your
           payment details, purchase token or order identifier.
@@ -489,11 +503,17 @@
           </li>
           <li>
             when you first opened the App, and when and how often it has asked Google Play for a
-            rating (see <a href="#ratings-feedback">Ratings, sharing and feedback</a>); and
+            rating (see <a href="#ratings-feedback">Ratings, sharing and feedback</a>) or shown
+            the Pro screen on its own;
           </li>
           <li>
             whether Orbit Pro is active and how it was bought (see
-            <a href="#purchases">Purchases</a>).
+            <a href="#purchases">Purchases</a>); and
+          </li>
+          <li>
+            how many ads you have watched towards a day of Orbit Pro, and when the last such day
+            began, so the App knows when it ends; and whether you have ad privacy choices you
+            can reopen.
           </li>
         </ul>
         <p>
@@ -523,7 +543,7 @@
             windows Orbit draws on top; they do not read, record or capture what is beneath
             them;
           </li>
-          <li>your contacts, messages, call logs, location, photos, files, camera, or microphone;</li>
+          <li>your contacts, messages, call logs, precise location, photos, files, camera, or microphone;</li>
           <li>your payment method or billing details;</li>
           <li>your ratings or reviews on Google Play;</li>
           <li>your advertising ID, Android ID, or any account information.</li>
@@ -533,11 +553,77 @@
       <section id="advertising">
         <h2>9. Advertising, crash reports and usage statistics</h2>
         <h3>Advertising</h3>
+        <p>Orbit is paid for by Orbit Pro and, until you buy it, by ads.</p>
+        <p><strong>Where ads are.</strong> There are two kinds:</p>
+        <ul>
+          <li>
+            <strong>Cards in Orbit’s own lists.</strong> On the home screen, between Quick
+            launch and your groups, above the results of a search and at intervals within the
+            list of all apps; and in Settings, under the Orbit Pro row. Each is marked as an ad
+            in your language. They appear once you have had the App for three days.
+          </li>
+          <li>
+            <strong>Ads you choose to watch.</strong> The Orbit Pro screen, and the step of the
+            in-app Guide that leads to it, offer 24 hours of Pro for watching five ads. An ad is
+            shown only when you tap that button, one ad for each tap.
+          </li>
+        </ul>
         <p>
-          Orbit contains no advertising and no advertising SDK. Orbit is paid for by Orbit Pro,
-          and will not be paid for by advertising.
+          There are no ads in Bubbles, in the edge panel or the floating dock, in notifications
+          or in the widget, and none that appear over another app. Once you have bought Orbit
+          Pro, there are no ads and none are requested. A day of Orbit Pro earned by watching
+          ads opens its features; the cards stay. Orbit asks AdMob only for ads rated suitable
+          for all ages.
         </p>
-        <h3>Crash reports and usage statistics</h3>
+        <p>
+          <strong>Who supplies them.</strong> Ads come from <strong>Google AdMob</strong>. Orbit
+          asks it for a card when the screen that holds it opens, and for the ad you can watch
+          when the Orbit Pro screen or that step of the Guide opens.
+        </p>
+        <p>
+          <strong>What AdMob collects.</strong> To supply, show and measure ads, and to prevent
+          fraud, AdMob collects from your device, over an encrypted connection:
+        </p>
+        <ul>
+          <li>its IP address, from which an approximate location can be estimated;</li>
+          <li>
+            how you interact with the App and the ad, such as opening the App, tapping an ad or
+            watching a video;
+          </li>
+          <li>
+            diagnostic information about the App and the ad, such as crash logs, launch time and
+            energy use;
+          </li>
+          <li>
+            device identifiers, such as the app set ID, which Android gives to one developer’s
+            apps on a device.
+          </li>
+        </ul>
+        <p>
+          Google uses this data under its own Privacy Policy. We see only totals, such as how
+          many times ads were shown and what they earned. Google describes this in
+          <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google
+          Play data disclosure</a> and in
+          <a href="https://policies.google.com/technologies/partner-sites">How Google uses
+          information from sites or apps that use our services</a>.
+        </p>
+        <p>
+          <strong>What it does not get.</strong> Orbit asks for non-personalised ads, which are
+          not chosen from your interests or past behaviour. The App does not have the permission
+          needed to read your advertising ID. Orbit never gives AdMob your app list, Quick
+          launch, groups, searches, or anything about your notifications.
+        </p>
+        <p>
+          <strong>Your choices.</strong> Where the law requires you to be asked, such as in the
+          European Economic Area, the United Kingdom and Switzerland, no ad of either kind is
+          requested until you have answered Google’s consent form, and your answer decides which
+          ads, if any, Google may show. The form appears only after you ask to watch an ad, so if
+          you never do, no cards appear either. To know whether to ask, Orbit checks with
+          Google’s consent service, which estimates your region from your IP address. Where the
+          form applies, you can change your answer later in Orbit’s Settings, under “Ad privacy
+          options”. Anywhere, buying Orbit Pro stops all ads.
+        </p>
+        <h3 id="statistics">Crash reports and usage statistics</h3>
         <p>
           Orbit uses two Google services, provided by Google LLC as part of
           <strong>Google Firebase</strong>, to find out when the App breaks and how it is used.
@@ -621,6 +707,10 @@
           whichever browser, store, share target or email app you have chosen; what happens
           there is governed by that app’s own privacy policy, not by Orbit.
         </p>
+        <p>
+          Tapping an ad opens the advertiser’s page or its listing on Google Play. What happens
+          there is governed by the advertiser’s and Google’s privacy policies.
+        </p>
       </section>
 
       <section id="backup">
@@ -629,8 +719,9 @@
           If Android backup is enabled on your device, Android may back up the preferences
           listed above, including package identifiers for apps you added to Quick launch,
           placed in groups, or hid. Android may also transfer those preferences directly to a
-          new device. Your Pro status is excluded from both; Google Play confirms it on the new
-          device instead.
+          new device. Your Pro status is excluded from both; Google Play confirms a purchase on
+          the new device instead. Ads watched and a day of Pro earned with them stay on the
+          device they were watched on.
         </p>
         <p>
           These operations are controlled by Android and your backup provider. Backup data is
@@ -643,14 +734,16 @@
       <section id="sharing">
         <h2>13. Data sharing and sale</h2>
         <p>
-          Orbit does not sell user data and does not share it with third parties for their
-          own purposes. The developer does not receive your installed-app list, your searches,
+          Orbit does not sell user data. The one case in which information reaches a third party
+          for its own purposes is advertising, when Google AdMob collects what is listed in
+          <a href="#advertising">Advertising</a>. Once you have bought Orbit Pro, it is no longer
+          asked for ads. The developer does not receive your installed-app list, your searches,
           your Quick launch selections, your groups, your hidden-app selections, or your
-          notifications. No third-party service receives them either.
+          notifications. No third-party service receives them either, AdMob included.
         </p>
         <p>
           The crash reports and usage statistics described in
-          <a href="#advertising">Advertising, crash reports and usage statistics</a> are
+          <a href="#statistics">Crash reports and usage statistics</a> are
           processed by Google Firebase as our service provider, and are not shared with anyone
           else.
         </p>
@@ -688,6 +781,11 @@
           address; uninstalling the App stops anything more from being sent.
         </p>
         <p>
+          Data AdMob collects is kept by Google for as long as its own policies say; see
+          <a href="https://policies.google.com/technologies/retention">How Google retains data
+          we collect</a>. We do not hold it and cannot delete it for you.
+        </p>
+        <p>
           If you email us, we keep your message and email address only as long as needed to
           answer you and handle any follow-up. You can ask us to delete that correspondence at
           the address below.
@@ -708,7 +806,8 @@
         <h2>16. Children’s privacy</h2>
         <p>
           Orbit is a general-purpose utility and is not directed to children under 13. The App
-          does not knowingly collect personal information from children or other users.
+          does not knowingly collect personal information from children. Ads are not
+          personalised, and only ads rated suitable for all ages are requested.
           Purchases are made through Google Play, which applies its own family and
           parental-approval controls.
         </p>
