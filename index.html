@@ -1,394 +1,448 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Android Developer với hơn 8 năm kinh nghiệm phát triển ứng dụng di động — Kotlin, Jetpack Compose, Firebase.">
-  <title>Wiki VN — Android Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wnamhs — Android and iOS App Developer</title>
+  <meta name="description" content="Mobile developer with 8+ years on Android, building native apps for Google Play and the App Store with Kotlin, Jetpack Compose, Swift and SwiftUI.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://wikivn.github.io/">
+  <link rel="icon" href="assets/home/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://wikivn.github.io/">
+  <meta property="og:title" content="wnamhs — Android and iOS App Developer">
+  <meta property="og:description" content="Native apps for Google Play and the App Store, from first idea to release.">
+  <meta property="og:image" content="https://wikivn.github.io/assets/home/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
-      --bg: #0a0f14;
-      --bg-soft: #0f1720;
-      --card: #121c26;
-      --border: #1e2c3a;
-      --text: #e6edf3;
-      --muted: #8b9bab;
-      --accent: #3ddc84;
-      --accent-2: #00b0ff;
-      --radius: 16px;
+      --ink: #1d1d1f;
+      --sub: #6e6e73;
+      --line: #d2d2d7;
+      --mist: #f5f5f7;
+      --blue: #0066cc;
+      --button: #0071e3;
+      --page: 1080px;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background: #fff;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.53;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    ::selection { background: rgba(61, 220, 132, 0.3); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--button); outline-offset: 4px; border-radius: 6px; }
 
-    /* ---- background glow ---- */
-    .glow {
-      position: fixed;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      filter: blur(140px);
-      opacity: 0.14;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .glow-1 { background: var(--accent); top: -200px; right: -150px; }
-    .glow-2 { background: var(--accent-2); bottom: -250px; left: -200px; }
+    .wrap { width: min(100% - 44px, var(--page)); margin-inline: auto; }
+    .skip { position: fixed; top: -80px; left: 20px; z-index: 30; background: #fff; padding: 10px 18px; border-radius: 10px; }
+    .skip:focus { top: 8px; }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+    h1 { font-size: clamp(38px, 6.4vw, 76px); line-height: 1.13; letter-spacing: -0.028em; }
+    h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.16; letter-spacing: -0.022em; }
+    .lead { color: var(--sub); font-size: clamp(18px, 2vw, 22px); line-height: 1.5; text-wrap: balance; }
 
-    /* ---- nav ---- */
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(10, 15, 20, 0.75);
-      border-bottom: 1px solid var(--border);
+    .pill {
+      display: inline-block; padding: 12px 24px; border-radius: 999px;
+      background: var(--button); color: #fff; font-size: 17px; line-height: 1.3;
+      transition: background-color .2s;
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 0;
-    }
-    .logo {
-      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
-      color: var(--text); text-decoration: none;
-    }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    @media (max-width: 640px) { .nav-links { display: none; } }
+    .pill:hover { background: #0077ed; text-decoration: none; }
+    .more::after { content: " ›"; }
 
-    /* ---- hero ---- */
-    .hero { padding: 110px 0 80px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 16px; border-radius: 100px;
-      border: 1px solid var(--border); background: var(--bg-soft);
-      font-size: 0.85rem; color: var(--muted); margin-bottom: 28px;
+    /* Navigation */
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .82);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, .08);
     }
-    .badge .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.5); }
-      50% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); }
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
-      margin-bottom: 20px;
-    }
-    .hero h1 .gradient {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p.lead {
-      font-size: 1.15rem; color: var(--muted); max-width: 620px; margin-bottom: 36px;
-    }
-    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 28px; border-radius: 12px;
-      font-size: 0.95rem; font-weight: 600; text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #2bb673);
-      color: #06281a;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(61, 220, 132, 0.25); }
-    .btn-ghost {
-      border: 1px solid var(--border); color: var(--text); background: var(--bg-soft);
-    }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .nav .wrap { display: flex; align-items: center; height: 52px; gap: 30px; }
+    .brand { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-right: auto; }
+    .nav a:not(.brand):not(.pill) { color: var(--ink); font-size: 14px; padding: 8px 0; }
+    .nav a:hover { text-decoration: none; }
+    .nav a:not(.brand):not(.pill):hover { color: var(--blue); }
+    .nav .pill { font-size: 13px; padding: 6px 14px; }
 
-    /* ---- stats ---- */
-    .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      margin: 20px 0 90px;
+    /* Hero */
+    .hero { text-align: center; padding-top: clamp(56px, 8vw, 96px); overflow: hidden; }
+    .status { color: var(--sub); font-size: 17px; margin-bottom: 16px; }
+    .hero .lead { max-width: 660px; margin: 22px auto 0; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: 30px; }
+    .lineup {
+      display: flex; justify-content: center; align-items: center;
+      gap: clamp(12px, 3vw, 36px);
+      padding-block: clamp(44px, 6vw, 72px) 76px;
     }
-    .stat {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 28px 20px; text-align: center;
-      transition: border-color 0.25s, transform 0.25s;
+    .lineup img {
+      width: clamp(120px, 24vw, 272px); flex: none;
+      border-radius: clamp(16px, 2.2vw, 26px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
     }
-    .stat:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .stat .num {
-      font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .lineup .front { width: clamp(150px, 27vw, 306px); }
+
+    /* Apps: each one with its store screenshots, shown whole */
+    .intro { padding: clamp(80px, 10vw, 130px) 0 clamp(40px, 5vw, 60px); }
+    #apps .intro { padding-top: clamp(24px, 4vw, 56px); }
+    .intro .lead { max-width: 640px; margin-top: 16px; }
+    .app { --gutter: max(22px, calc((100vw - var(--page)) / 2)); padding: 56px 0 44px; background: var(--mist); }
+    .app + .app { margin-top: 12px; }
+    .head { display: flex; align-items: center; gap: 24px; }
+    .head .icon { width: 92px; flex: none; border-radius: 21px; }
+    .head h3 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.022em; }
+    .head p { font-size: 19px; line-height: 1.45; margin-top: 4px; text-wrap: pretty; }
+    .head .on { color: var(--sub); font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-left: auto; white-space: nowrap; }
+    .gallery {
+      overflow-x: auto; margin-top: 36px; padding-block: 4px 14px;
+      scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
     }
-    .stat .label { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-    @media (max-width: 640px) {
-      .stats { grid-template-columns: 1fr; }
-      .hero { padding: 70px 0 60px; }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery:focus-visible { outline: 3px solid var(--button); outline-offset: -3px; }
+    .gallery ul { list-style: none; display: flex; gap: 18px; width: max-content; padding-inline: var(--gutter); }
+    .gallery li { flex: none; scroll-snap-align: start; }
+    .gallery img { width: 256px; border-radius: 22px; }
+    .paddles { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+    .paddles[hidden] { display: none; }
+    .paddles button {
+      width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+      background: #e2e2e7; color: var(--ink); font: 400 25px/1 system-ui, sans-serif; padding-bottom: 4px;
+      transition: background-color .2s;
+    }
+    .paddles button:hover:not(:disabled) { background: var(--line); }
+    .paddles button:disabled { opacity: .4; cursor: default; }
+    .paddles button:focus-visible { outline: 3px solid var(--button); outline-offset: 3px; }
+
+    /* Figures */
+    .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-block: clamp(88px, 11vw, 140px); }
+    .figures dt { color: var(--sub); font-size: 17px; line-height: 1.45; margin-top: 8px; max-width: 300px; }
+    .figures dd { font-size: clamp(52px, 8vw, 92px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+    .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+
+    /* Side-by-side platform table */
+    .skills { background: var(--mist); padding-bottom: clamp(88px, 11vw, 140px); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+    th, td { vertical-align: top; padding: 22px 24px 22px 0; font-size: 17px; line-height: 1.47; }
+    thead th { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.02em; padding-bottom: 18px; }
+    thead td { width: 24%; }
+    tbody tr { border-top: 1px solid var(--line); }
+    tbody th { font-weight: 600; }
+    td small { display: block; color: var(--sub); font-size: 15px; margin-top: 2px; }
+
+    /* Services */
+    .services { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; padding-bottom: clamp(88px, 11vw, 140px); }
+    .services li { border-top: 1px solid var(--line); padding-top: 22px; }
+    .services h3 { font-size: 21px; line-height: 1.3; letter-spacing: -0.012em; margin-bottom: 8px; }
+    .services p { color: var(--sub); text-wrap: pretty; }
+
+    /* Contact */
+    .contact { border-top: 1px solid var(--line); text-align: center; padding-block: clamp(88px, 11vw, 140px); }
+    .contact .lead { max-width: 560px; margin: 18px auto 30px; }
+    .contact .mail { margin-top: 18px; color: var(--sub); font-size: 15px; overflow-wrap: anywhere; }
+
+    /* Footer */
+    footer { background: var(--mist); color: var(--sub); font-size: 13px; line-height: 1.5; padding: 44px 0 26px; }
+    .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    footer h3 { color: var(--ink); font-size: 13px; margin-bottom: 8px; }
+    footer ul { list-style: none; }
+    footer li a { display: inline-block; color: var(--sub); padding: 4px 0; }
+    footer li a:hover { color: var(--ink); }
+    .legal { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 18px; }
+
+    @media (max-width: 900px) {
+      .head { flex-wrap: wrap; align-items: flex-start; }
+      .head > div:nth-child(2) { flex: 1; min-width: 0; }
+      .links { flex-basis: 100%; margin-left: 0; white-space: normal; }
+      .services { grid-template-columns: 1fr 1fr; }
     }
 
-    /* ---- sections ---- */
-    section { padding: 0 0 90px; }
-    .section-tag {
-      color: var(--accent); font-weight: 700; font-size: 0.82rem;
-      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px;
-    }
-    .section-title {
-      font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800;
-      letter-spacing: -0.02em; margin-bottom: 14px;
-    }
-    .section-desc { color: var(--muted); max-width: 560px; margin-bottom: 44px; }
+    @media (max-width: 734px) {
+      .nav .wrap { gap: 18px; }
+      .nav .pill { display: none; }
+      .lineup { width: 100%; }
+      .lineup img { width: 40vw; }
+      .lineup .front { width: 47vw; }
+      .app { padding: 44px 0 34px; }
+      .head { gap: 16px; }
+      .head .icon { width: 72px; border-radius: 17px; }
+      .head p { font-size: 17px; }
+      .head .on { font-size: 14px; }
+      .gallery { margin-top: 26px; }
+      .gallery ul { gap: 12px; }
+      .gallery img { width: min(62vw, 240px); border-radius: 18px; }
+      .paddles, .paddles[hidden] { display: none; }
+      .figures { grid-template-columns: 1fr; gap: 40px; }
+      .services { grid-template-columns: 1fr; gap: 30px; }
+      .cols { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      footer li a { padding: 6px 0; }
 
-    /* ---- skills ---- */
-    .skill-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+      /* The row label moves above the two platform columns */
+      thead td { display: none; }
+      thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+      tbody tr { padding: 18px 0; }
+      tbody th { grid-column: 1 / -1; color: var(--sub); font-size: 14px; padding: 0 0 6px; }
+      tbody td { padding: 0; font-size: 16px; overflow-wrap: break-word; }
+      td small { font-size: 14px; }
     }
-    .skill {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 18px;
-      font-weight: 600; font-size: 0.95rem;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .skill:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .skill .icon {
-      width: 38px; height: 38px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 10px;
-      background: rgba(61, 220, 132, 0.1);
-      color: var(--accent);
-    }
-    .skill small { display: block; color: var(--muted); font-weight: 400; font-size: 0.78rem; }
 
-    /* ---- services ---- */
-    .service-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
-    }
-    .service {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 30px 26px;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .service:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .service .icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, rgba(61, 220, 132, 0.15), rgba(0, 176, 255, 0.15));
-      color: var(--accent); margin-bottom: 18px;
-    }
-    .service h3 { font-size: 1.1rem; margin-bottom: 10px; }
-    .service p { color: var(--muted); font-size: 0.93rem; }
-
-    /* ---- contact ---- */
-    .contact-card {
-      background: linear-gradient(135deg, rgba(61, 220, 132, 0.08), rgba(0, 176, 255, 0.08));
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 56px 32px; text-align: center;
-    }
-    .contact-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 12px; }
-    .contact-card p { color: var(--muted); margin-bottom: 30px; max-width: 480px; margin-left: auto; margin-right: auto; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0; text-align: center;
-      color: var(--muted); font-size: 0.85rem;
-    }
-    footer a {
-      color: var(--muted); text-decoration: none;
-      transition: color 0.2s;
-    }
-    footer a:hover { color: var(--accent); }
-
-    /* ---- reveal animation ---- */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
+  <a class="skip" href="#main">Skip to main content</a>
 
-  <nav>
-    <div class="container nav-inner">
-      <a class="logo" href="#">wiki<span>vn</span></a>
-      <div class="nav-links">
-        <a href="#skills">Kỹ năng</a>
-        <a href="#services">Dịch vụ</a>
-        <a href="#contact">Liên hệ</a>
-      </div>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="/">wnamhs</a>
+      <a href="#apps">Apps</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a class="pill" href="#contact">Contact</a>
     </div>
   </nav>
 
-  <header class="hero container">
-    <div class="badge"><span class="dot"></span> Sẵn sàng nhận dự án mới</div>
-    <h1>Android Developer<br><span class="gradient">8+ năm kinh nghiệm</span></h1>
-    <p class="lead">
-      Xin chào! Tôi là nhà phát triển Android chuyên nghiệp, đam mê xây dựng những ứng dụng
-      di động mượt mà, hiệu năng cao và trải nghiệm người dùng xuất sắc — từ ý tưởng
-      đến khi phát hành trên Google Play.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#contact">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Liên hệ ngay
-      </a>
-      <a class="btn btn-ghost" href="#skills">Xem kỹ năng</a>
-    </div>
-  </header>
+  <main id="main">
+    <header class="hero">
+      <div class="wrap">
+        <p class="status">Available for new projects</p>
+        <h1>Android and iOS&nbsp;apps.<br>From idea to&nbsp;store.</h1>
+        <p class="lead">I’m a mobile developer with more than 8 years on Android, building native apps for both Google&nbsp;Play and the App&nbsp;Store.</p>
+        <div class="actions">
+          <a class="pill" href="#contact">Contact</a>
+          <a class="more" href="#apps">See the apps</a>
+        </div>
+      </div>
+      <div class="wrap lineup">
+        <img src="assets/home/stickio-1.webp" width="780" height="1386" alt="Stickio: turn anything into a sticker">
+        <img class="front" src="assets/home/patchfall-1.webp" width="780" height="1696" alt="Patchfall on iPhone">
+        <img src="assets/home/orbit-1.webp" width="780" height="1386" alt="Orbit: your apps, floating above">
+      </div>
+    </header>
 
-  <div class="container">
-    <div class="stats reveal">
-      <div class="stat">
-        <div class="num">8+</div>
-        <div class="label">Năm kinh nghiệm</div>
+    <section id="apps" aria-labelledby="apps-title">
+      <div class="wrap intro">
+        <h2 id="apps-title">Apps you can download today.</h2>
+        <p class="lead">Three products I build and maintain. All free to download.</p>
       </div>
-      <div class="stat">
-        <div class="num">20+</div>
-        <div class="label">Dự án hoàn thành</div>
-      </div>
-      <div class="stat">
-        <div class="num">100%</div>
-        <div class="label">Tận tâm với sản phẩm</div>
-      </div>
-    </div>
-  </div>
+      <article class="app orbit">
+        <div class="wrap head">
+          <img class="icon" src="assets/home/orbit-icon.webp" width="192" height="192" alt="" loading="lazy">
+          <div>
+            <h3>Orbit</h3>
+            <p>Open apps in floating bubbles, right on top of what you’re doing.</p>
+            <p class="on">Android 11 and later</p>
+          </div>
+          <div class="links">
+            <a class="more" href="https://play.google.com/store/apps/details?id=co.bubbles" aria-label="Orbit on Google Play">Google Play</a>
+            <a class="more" href="https://orbitbubbles.vercel.app/" aria-label="Orbit website">Website</a>
+          </div>
+        </div>
+        <div class="gallery" role="region" aria-label="Orbit screenshots" tabindex="0">
+          <ul>
+            <li><img src="assets/home/orbit-1.webp" width="780" height="1386" alt="Apps open in floating bubbles" loading="lazy"></li>
+            <li><img src="assets/home/orbit-2.webp" width="780" height="1386" alt="Searching for apps from the Edge Panel" loading="lazy"></li>
+            <li><img src="assets/home/orbit-3.webp" width="780" height="1386" alt="Notifications that open as bubbles" loading="lazy"></li>
+            <li><img src="assets/home/orbit-4.webp" width="780" height="1386" alt="Opening a whole app group with one tap" loading="lazy"></li>
+            <li><img src="assets/home/orbit-5.webp" width="780" height="1386" alt="Launching favorites from the notification shade" loading="lazy"></li>
+            <li><img src="assets/home/orbit-6.webp" width="780" height="1386" alt="Home screen widget with apps and groups" loading="lazy"></li>
+            <li><img src="assets/home/orbit-7.webp" width="780" height="1386" alt="Edge Panel color styles" loading="lazy"></li>
+          </ul>
+        </div>
+        <div class="wrap paddles" hidden>
+          <button type="button" data-step="-1" aria-label="Previous Orbit screenshots">‹</button>
+          <button type="button" data-step="1" aria-label="Next Orbit screenshots">›</button>
+        </div>
+      </article>
+      <article class="app stickio">
+        <div class="wrap head">
+          <img class="icon" src="assets/home/stickio-icon.webp" width="192" height="192" alt="" loading="lazy">
+          <div>
+            <h3>Stickio</h3>
+            <p>Turn your photos and drawings into stickers of your own.</p>
+            <p class="on">Android 11 and later</p>
+          </div>
+          <div class="links">
+            <a class="more" href="https://play.google.com/store/apps/details?id=co.stickers" aria-label="Stickio on Google Play">Google Play</a>
+          </div>
+        </div>
+        <div class="gallery" role="region" aria-label="Stickio screenshots" tabindex="0">
+          <ul>
+            <li><img src="assets/home/stickio-1.webp" width="780" height="1386" alt="A dog cut out of a photo to make a sticker" loading="lazy"></li>
+            <li><img src="assets/home/stickio-2.webp" width="780" height="1386" alt="Videos turned into moving stickers" loading="lazy"></li>
+            <li><img src="assets/home/stickio-3.webp" width="780" height="1386" alt="Puffy, holo, chrome and gold foil finishes" loading="lazy"></li>
+            <li><img src="assets/home/stickio-4.webp" width="780" height="1386" alt="Animating stickers in Studio" loading="lazy"></li>
+            <li><img src="assets/home/stickio-5.webp" width="780" height="1386" alt="Sticker borders and text styles" loading="lazy"></li>
+            <li><img src="assets/home/stickio-6.webp" width="780" height="1386" alt="Drawing a sticker with symmetry" loading="lazy"></li>
+            <li><img src="assets/home/stickio-7.webp" width="780" height="1386" alt="Sharing sticker packs to WhatsApp and Telegram" loading="lazy"></li>
+            <li><img src="assets/home/stickio-8.webp" width="780" height="1386" alt="Tilting sticker board and live wallpaper" loading="lazy"></li>
+          </ul>
+        </div>
+        <div class="wrap paddles" hidden>
+          <button type="button" data-step="-1" aria-label="Previous Stickio screenshots">‹</button>
+          <button type="button" data-step="1" aria-label="Next Stickio screenshots">›</button>
+        </div>
+      </article>
+      <article class="app patchfall">
+        <div class="wrap head">
+          <img class="icon" src="assets/home/patchfall-icon.webp" width="192" height="192" alt="" loading="lazy">
+          <div>
+            <h3>Patchfall</h3>
+            <p>Catch falling bricks, patch the floor and don’t fall.</p>
+            <p class="on">Android 11 or iOS 16 and later</p>
+          </div>
+          <div class="links">
+            <a class="more" href="https://play.google.com/store/apps/details?id=com.patchfall.game" aria-label="Patchfall on Google Play">Google Play</a>
+            <a class="more" href="https://apps.apple.com/app/id6837989016" aria-label="Patchfall on the App Store">App Store</a>
+          </div>
+        </div>
+        <div class="gallery" role="region" aria-label="Patchfall screenshots" tabindex="0">
+          <ul>
+            <li><img src="assets/home/patchfall-1.webp" width="780" height="1696" alt="Patchfall home screen" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-2.webp" width="780" height="1696" alt="Catching a falling block" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-3.webp" width="780" height="1696" alt="Five magic blocks" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-4.webp" width="780" height="1696" alt="Patching the floor" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-5.webp" width="780" height="1696" alt="Meteor shower" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-6.webp" width="780" height="1696" alt="Blizzard" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-7.webp" width="780" height="1696" alt="Volcano eruption" loading="lazy"></li>
+            <li><img src="assets/home/patchfall-8.webp" width="780" height="1696" alt="New block themes" loading="lazy"></li>
+          </ul>
+        </div>
+        <div class="wrap paddles" hidden>
+          <button type="button" data-step="-1" aria-label="Previous Patchfall screenshots">‹</button>
+          <button type="button" data-step="1" aria-label="Next Patchfall screenshots">›</button>
+        </div>
+      </article>
+    </section>
 
-  <section id="skills" class="container reveal">
-    <div class="section-tag">Kỹ năng</div>
-    <h2 class="section-title">Công nghệ tôi sử dụng</h2>
-    <p class="section-desc">
-      Hơn 8 năm làm việc với hệ sinh thái Android, tôi thành thạo toàn bộ quy trình
-      phát triển ứng dụng hiện đại.
-    </p>
-    <div class="skill-grid">
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div>Kotlin<small>Ngôn ngữ chính</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div>Java<small>Nền tảng vững chắc</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
-        <div>Jetpack Compose<small>UI hiện đại</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></div>
-        <div>Android SDK<small>Native chuyên sâu</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-        <div>MVVM · Clean Architecture<small>Kiến trúc chuẩn</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <div>Firebase<small>Backend & Analytics</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-        <div>Room · SQLite<small>Lưu trữ dữ liệu</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-        <div>Retrofit · REST API<small>Kết nối dịch vụ</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <div>Coroutines · Flow<small>Xử lý bất đồng bộ</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div>
-        <div>Git · CI/CD<small>Quy trình chuyên nghiệp</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-        <div>Google Play Console<small>Phát hành & vận hành</small></div>
-      </div>
-      <div class="skill">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <div>AdMob · Monetization<small>Tối ưu doanh thu</small></div>
-      </div>
-    </div>
-  </section>
+    <dl class="wrap figures">
+      <div><dt>years of Android development</dt><dd>8+</dd></div>
+      <div><dt>projects completed</dt><dd>20+</dd></div>
+      <div><dt>native platforms: Android and&nbsp;iOS</dt><dd>2</dd></div>
+    </dl>
 
-  <section id="services" class="container reveal">
-    <div class="section-tag">Dịch vụ</div>
-    <h2 class="section-title">Tôi có thể giúp gì cho bạn</h2>
-    <p class="section-desc">
-      Từ ý tưởng ban đầu đến sản phẩm hoàn thiện trên Google Play — tôi đồng hành
-      trong toàn bộ vòng đời của ứng dụng.
-    </p>
-    <div class="service-grid">
-      <div class="service">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></div>
-        <h3>Phát triển ứng dụng Android</h3>
-        <p>Xây dựng ứng dụng native từ đầu với Kotlin và Jetpack Compose — nhanh, mượt và chuẩn Material Design.</p>
+    <section id="skills" class="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="skills-title">Two platforms. The right tools for each.</h2>
+          <p class="lead">Native code on both sides, built with each platform’s own frameworks.</p>
+        </div>
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">Android</th><th scope="col">iOS</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Languages</th><td>Kotlin, Java<small>C++ with the NDK</small></td><td>Swift<small>Objective-C++ and C++</small></td></tr>
+            <tr><th scope="row">Interface</th><td>Jetpack Compose<small>Material Design</small></td><td>SwiftUI, UIKit</td></tr>
+            <tr><th scope="row">Architecture</th><td>MVVM, Clean Architecture<small>Multi-module, Hilt</small></td><td>MVI, Clean Architecture<small>Multi-module with Swift Package</small></td></tr>
+            <tr><th scope="row">Concurrency</th><td>Coroutines, Flow</td><td>async/await, Observation</td></tr>
+            <tr><th scope="row">Data</th><td>Room, SQLite, DataStore<small>Retrofit, REST API</small></td><td>GRDB, SQLite<small>Firebase Firestore</small></td></tr>
+            <tr><th scope="row">System features</th><td>Widgets, notifications, Bubbles</td><td>WidgetKit, App Intents, notifications</td></tr>
+            <tr><th scope="row">Graphics and games</th><td>OpenGL ES<small>Google Play Games</small></td><td>Metal<small>Game Center</small></td></tr>
+            <tr><th scope="row">Payments</th><td>Google Play Billing</td><td>StoreKit 2</td></tr>
+            <tr><th scope="row">Analytics and ads</th><td>Firebase, AdMob</td><td>Firebase, AdMob</td></tr>
+            <tr><th scope="row">Release</th><td>Google Play Console<small>Git, CI/CD</small></td><td>App Store Connect<small>Git, Xcode</small></td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="service">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3>Tối ưu hiệu năng</h3>
-        <p>Phân tích và cải thiện tốc độ khởi động, mức tiêu thụ pin, bộ nhớ và độ mượt của ứng dụng hiện có.</p>
-      </div>
-      <div class="service">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-        <h3>Bảo trì & nâng cấp</h3>
-        <p>Cập nhật ứng dụng cũ lên công nghệ mới, sửa lỗi, nâng target SDK và đáp ứng chính sách Google Play.</p>
-      </div>
-      <div class="service">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h3>Tích hợp quảng cáo & phân tích</h3>
-        <p>Tích hợp AdMob, Firebase Analytics và tối ưu chiến lược kiếm tiền mà vẫn giữ trải nghiệm người dùng tốt.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact" class="container reveal">
-    <div class="contact-card">
-      <h2>Cùng xây dựng ứng dụng tiếp theo của bạn</h2>
-      <p>Bạn có ý tưởng ứng dụng hoặc cần một Android developer giàu kinh nghiệm? Hãy liên hệ với tôi.</p>
-      <a class="btn btn-primary" href="mailto:namhs.mobile@gmail.com">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Gửi email cho tôi
-      </a>
-    </div>
-  </section>
+    <section id="services" class="wrap" aria-labelledby="services-title">
+      <div class="intro">
+        <h2 id="services-title">How I can help.</h2>
+        <p class="lead">Start a new app, or make the one you have better.</p>
+      </div>
+      <ul class="services">
+        <li><h3>Android apps</h3><p>Native apps built from scratch with Kotlin and Jetpack Compose, following Material Design.</p></li>
+        <li><h3>iOS apps</h3><p>Native iPhone apps in Swift and SwiftUI, or your existing Android app brought to iOS.</p></li>
+        <li><h3>Store release</h3><p>Store listing, privacy policy and review submission for Google&nbsp;Play and the App&nbsp;Store.</p></li>
+        <li><h3>Performance</h3><p>Faster startup, smoother scrolling, and lower battery and memory use in your current app.</p></li>
+        <li><h3>Maintenance and upgrades</h3><p>Bug fixes, moves to newer technology, and updates for new Google&nbsp;Play and App&nbsp;Store requirements.</p></li>
+        <li><h3>Revenue and analytics</h3><p>Subscriptions, in-app purchases, AdMob and Firebase Analytics, added without hurting the experience.</p></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Have an app in mind?</h2>
+        <p class="lead">Send me a few lines about what you want to build and which platforms you need.</p>
+        <a class="pill" href="mailto:namhs.mobile@gmail.com">Send an email</a>
+        <p class="mail">namhs.mobile@gmail.com</p>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      © 2026 wikivn · Android Developer — Made with ❤️ in Vietnam ·
-      <a href="orbit-privacy/">Orbit Privacy Policy</a> ·
-      <a href="stickio-privacy/">Stickio Privacy Policy</a> ·
-      <a href="patchfall-terms/">Patchfall Terms of Use</a> ·
-      <a href="patchfall-privacy/">Patchfall Privacy Policy</a>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h3>Orbit</h3>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=co.bubbles">Google Play</a></li>
+            <li><a href="orbit-privacy/">Orbit Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stickio</h3>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=co.stickers">Google Play</a></li>
+            <li><a href="stickio-privacy/">Stickio Privacy Policy</a></li>
+            <li><a href="stickio-privacy/vi.html" hreflang="vi">Privacy Policy (Vietnamese)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Patchfall</h3>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.patchfall.game">Google Play</a></li>
+            <li><a href="https://apps.apple.com/app/id6837989016">App Store</a></li>
+            <li><a href="patchfall-privacy/">Patchfall Privacy Policy</a></li>
+            <li><a href="patchfall-terms/">Patchfall Terms of Use</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>wnamhs</h3>
+          <ul>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="mailto:namhs.mobile@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">© 2026 wnamhs. Made in Vietnam.</p>
     </div>
   </footer>
-
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    document.querySelectorAll('.app').forEach((app) => {
+      const gallery = app.querySelector('.gallery');
+      const paddles = app.querySelector('.paddles');
+      const [prev, next] = paddles.querySelectorAll('button');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const update = () => {
+        const end = gallery.scrollWidth - gallery.clientWidth;
+        paddles.hidden = end < 2;
+        prev.disabled = gallery.scrollLeft < 2;
+        next.disabled = gallery.scrollLeft > end - 2;
+      };
+      paddles.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const card = gallery.querySelector('li').offsetWidth + 18;
+        const count = Math.max(1, Math.floor(gallery.clientWidth / card) - 1);
+        gallery.scrollBy({ left: button.dataset.step * card * count, behavior: calm.matches ? 'auto' : 'smooth' });
       });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      gallery.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(gallery);
+    });
   </script>
 </body>
 </html>
