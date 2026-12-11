@@ -27,7 +27,7 @@
       accesses, why it needs that information, and the choices available to you.
     </p>
     <div class="meta">
-      <span><strong>Effective:</strong> December 10, 2026</span>
+      <span><strong>Effective:</strong> December 11, 2026</span>
       <span><strong>Application ID:</strong> co.bubbles</span>
       <span><strong>Publisher:</strong> wikivn</span>
     </div>
@@ -100,9 +100,8 @@
           <li>
             Until you buy Orbit Pro, the App shows ads supplied by
             <strong>Google AdMob</strong>: labelled cards on the home screen and in Settings,
-            once you have had the App for three days, and ads you can choose to watch in
-            exchange for a day of Orbit Pro. They are not personalised. AdMob collects some
-            data from your device to do this. See <a href="#advertising">Advertising</a> below.
+            and ads you can choose to watch in exchange for a day of Orbit Pro. They are not
+            personalised. AdMob collects some data from your device to do this. See <a href="#advertising">Advertising</a> below.
           </li>
           <li>
             The App does not track you across apps or websites. It uses
@@ -163,7 +162,10 @@
             <tbody>
               <tr>
                 <td><code>POST_NOTIFICATIONS</code></td>
-                <td>Show the Quick launch notification and open apps as Bubbles.</td>
+                <td>
+                  Show the Quick launch notification, open apps as Bubbles, and tell you when
+                  the 24 hours of Pro earned by watching ads are over.
+                </td>
               </tr>
               <tr>
                 <td><code>SYSTEM_ALERT_WINDOW</code></td>
@@ -482,6 +484,11 @@
           </li>
           <li>package identifiers for apps you hide;</li>
           <li>
+            package identifiers of the apps whose Bubble Orbit has open, or that Android keeps
+            under “Recent bubbles” after you close it, and when it was closed, so the App can
+            tell them apart; each is removed once its Bubble is gone;
+          </li>
+          <li>
             package identifiers and version codes for apps Android has refused to open as a
             Bubble, so the App can mark them, and the Bubble permission state at the time, so
             the marks can be re-checked when it changes;
@@ -511,9 +518,10 @@
             <a href="#purchases">Purchases</a>); and
           </li>
           <li>
-            how many ads you have watched towards a day of Orbit Pro, and when the last such day
-            began, so the App knows when it ends; and whether you have ad privacy choices you
-            can reopen.
+            how many ads you have watched towards a day of Orbit Pro; when the last such day
+            began and how much of it has gone by, with how long the phone had been on and how
+            many times it has been started, so the App knows when it ends and can tell you; and
+            whether you have ad privacy choices you can reopen.
           </li>
         </ul>
         <p>
@@ -528,8 +536,9 @@
         <p>Orbit does not access, collect, or process:</p>
         <ul>
           <li>
-            a history of which apps you open. Orbit checks, while it runs, which of its own
-            Bubbles are currently open, so it can mark them; this is not recorded;
+            a history of which apps you open. Orbit checks which of its own Bubbles are
+            currently open, so it can mark them, and keeps only those and the ones Android still
+            lists as recent — see the preferences listed in section 7;
           </li>
           <li>
             the contents of notifications from other apps, except from an app you switch
@@ -560,7 +569,7 @@
             <strong>Cards in Orbit’s own lists.</strong> On the home screen, between Quick
             launch and your groups, above the results of a search and at intervals within the
             list of all apps; and in Settings, under the Orbit Pro row. Each is marked as an ad
-            in your language. They appear once you have had the App for three days.
+            in your language.
           </li>
           <li>
             <strong>Ads you choose to watch.</strong> The Orbit Pro screen, and the step of the
@@ -574,6 +583,12 @@
           Pro, there are no ads and none are requested. A day of Orbit Pro earned by watching
           ads opens its features; the cards stay. Orbit asks AdMob only for ads rated suitable
           for all ages.
+        </p>
+        <p>
+          When a day of Pro earned this way is over, Orbit posts one notification that says so
+          and opens the Orbit Pro screen, where you can earn another. It is drawn on your device
+          and contains no ad. It has its own “Orbit Pro” category, which you can switch off in
+          Android Settings.
         </p>
         <p>
           <strong>Who supplies them.</strong> Ads come from <strong>Google AdMob</strong>. Orbit
@@ -633,7 +648,7 @@
           records an error it recovered from. A report contains the technical details of the
           error (which part of the App’s code failed), the App version, your device model and
           Android version, the device’s orientation and free memory and storage at the time,
-          and a random identifier for this installation of the App.
+          whether Pro is active, and a random identifier for this installation of the App.
         </p>
         <p><strong>Google Analytics for Firebase</strong> records usage statistics:</p>
         <ul>
