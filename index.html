@@ -51,6 +51,20 @@
     h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.16; letter-spacing: -0.022em; }
     .lead { color: var(--sub); font-size: clamp(18px, 2vw, 22px); line-height: 1.5; text-wrap: balance; }
 
+    /* Colour carries meaning: green is Android, blue is iOS, each app has its own pair */
+    .tint {
+      background: linear-gradient(100deg, var(--from), var(--to));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: var(--from);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      padding-bottom: .12em;
+    }
+    .android { --from: #0c9a4e; --to: #0a8f86; }
+    .ios { --from: #0071e3; --to: #6a4df0; }
+    .warm { --from: #e0364f; --to: #d4571c; }
+    .brand-tint { --from: #0071e3; --to: #a033d6; }
+    .lead b { color: var(--ink); font-weight: 600; }
+
     .pill {
       display: inline-block; padding: 12px 24px; border-radius: 999px;
       background: var(--button); color: #fff; font-size: 17px; line-height: 1.3;
@@ -95,16 +109,35 @@
     .intro { padding: clamp(80px, 10vw, 130px) 0 clamp(40px, 5vw, 60px); }
     #apps .intro { padding-top: clamp(24px, 4vw, 56px); }
     .intro .lead { max-width: 640px; margin-top: 16px; }
-    .app { --gutter: max(22px, calc((100vw - var(--page)) / 2)); padding: 56px 0 44px; background: var(--mist); }
-    .app + .app { margin-top: 12px; }
-    .head { display: flex; align-items: center; gap: 24px; }
-    .head .icon { width: 92px; flex: none; border-radius: 21px; }
-    .head h3 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.022em; }
-    .head p { font-size: 19px; line-height: 1.45; margin-top: 4px; text-wrap: pretty; }
-    .head .on { color: var(--sub); font-size: 14px; }
-    .links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-left: auto; white-space: nowrap; }
+    .apps { display: grid; gap: 16px; padding-inline: 16px; }
+    .app {
+      --gutter: max(28px, calc((100vw - 32px - var(--page)) / 2));
+      overflow: hidden; border-radius: 36px; padding: clamp(48px, 6vw, 80px) 0 40px;
+      background: linear-gradient(180deg, var(--wash), var(--mist) 78%);
+    }
+    .orbit { --from: #07864f; --to: #0b86a3; --solid: #08734a; --wash: #dcf7ea; }
+    .stickio { --from: #d92f4c; --to: #cf5417; --solid: #bf2a41; --wash: #ffe6df; }
+    .patchfall { --from: #1f5fe0; --to: #7a3be0; --solid: #2556d0; --wash: #dcebff; }
+    .about {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px clamp(40px, 7vw, 104px); align-items: end;
+      padding-inline: var(--gutter);
+    }
+    .name { display: flex; align-items: center; gap: 16px; }
+    .name img { width: 64px; border-radius: 15px; box-shadow: 0 6px 18px rgba(0, 0, 0, .1); }
+    .name h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; }
+    .name p { color: #5c5c61; font-size: 14px; line-height: 1.4; }
+    .headline { font-size: clamp(36px, 5vw, 60px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin-top: 28px; }
+    .about .lead { color: #5c5c61; font-size: clamp(17px, 1.7vw, 20px); margin-top: 14px; max-width: 460px; }
+    .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
+    .get .pill { background: var(--solid); padding: 11px 22px; font-size: 16px; }
+    .get .pill:hover { background: color-mix(in srgb, var(--solid) 86%, #000); }
+    .get a:not(.pill) { color: var(--solid); }
+    .points { list-style: none; }
+    .points li { border-top: 1px solid rgba(0, 0, 0, .12); padding: 16px 0; color: #5c5c61; text-wrap: pretty; }
+    .points li:last-child { padding-bottom: 0; }
+    .points b { display: block; color: var(--solid); font-size: 19px; font-weight: 600; letter-spacing: -0.012em; }
     .gallery {
-      overflow-x: auto; margin-top: 36px; padding-block: 4px 14px;
+      overflow-x: auto; margin-top: 48px; padding-block: 4px 14px;
       scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
       scrollbar-width: none;
     }
@@ -113,14 +146,14 @@
     .gallery ul { list-style: none; display: flex; gap: 18px; width: max-content; padding-inline: var(--gutter); }
     .gallery li { flex: none; scroll-snap-align: start; }
     .gallery img { width: 256px; border-radius: 22px; }
-    .paddles { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+    .paddles { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; padding-inline: var(--gutter); }
     .paddles[hidden] { display: none; }
     .paddles button {
       width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
-      background: #e2e2e7; color: var(--ink); font: 400 25px/1 system-ui, sans-serif; padding-bottom: 4px;
+      background: #fff; color: var(--solid); font: 400 25px/1 system-ui, sans-serif; padding-bottom: 4px;
       transition: background-color .2s;
     }
-    .paddles button:hover:not(:disabled) { background: var(--line); }
+    .paddles button:hover:not(:disabled) { background: #e8e8ed; }
     .paddles button:disabled { opacity: .4; cursor: default; }
     .paddles button:focus-visible { outline: 3px solid var(--button); outline-offset: 3px; }
 
@@ -133,12 +166,24 @@
     /* Side-by-side platform table */
     .skills { background: var(--mist); padding-bottom: clamp(88px, 11vw, 140px); }
     table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-    th, td { vertical-align: top; padding: 22px 24px 22px 0; font-size: 17px; line-height: 1.47; }
-    thead th { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.02em; padding-bottom: 18px; }
-    thead td { width: 24%; }
-    tbody tr { border-top: 1px solid var(--line); }
+    .board { background: #fff; border-radius: 36px; padding: 34px clamp(24px, 4vw, 52px) 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, .05); }
+    th, td { vertical-align: middle; padding: 18px 24px 18px 0; font-size: 17px; line-height: 1.47; }
+    thead th { font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; letter-spacing: -0.022em; padding-top: 0; }
+    thead td { width: 21%; }
+    tbody tr { border-top: 1px solid #e8e8ed; }
     tbody th { font-weight: 600; }
-    td small { display: block; color: var(--sub); font-size: 15px; margin-top: 2px; }
+    .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags li { padding: 6px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; line-height: 1.4; }
+    /* One colour per technology, so shared ones match across the two columns */
+    .tags .violet { color: #6b2fc4; background: #eee5ff; }
+    .tags .blue { color: #0059b8; background: #dfeeff; }
+    .tags .indigo { color: #3d42c4; background: #e6e7ff; }
+    .tags .teal { color: #00666b; background: #d6f4f2; }
+    .tags .green { color: #0b6b36; background: #d9f6e3; }
+    .tags .amber { color: #855000; background: #ffeec2; }
+    .tags .orange { color: #a63c00; background: #ffe6d6; }
+    .tags .red { color: #b3202f; background: #ffe2e2; }
+    .tags .pink { color: #aa1f6e; background: #ffe1f1; }
 
     /* Services */
     .services { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; padding-bottom: clamp(88px, 11vw, 140px); }
@@ -161,9 +206,7 @@
     .legal { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 18px; }
 
     @media (max-width: 900px) {
-      .head { flex-wrap: wrap; align-items: flex-start; }
-      .head > div:nth-child(2) { flex: 1; min-width: 0; }
-      .links { flex-basis: 100%; margin-left: 0; white-space: normal; }
+      .about { grid-template-columns: 1fr; gap: 36px; }
       .services { grid-template-columns: 1fr 1fr; }
     }
 
@@ -173,12 +216,10 @@
       .lineup { width: 100%; }
       .lineup img { width: 40vw; }
       .lineup .front { width: 47vw; }
-      .app { padding: 44px 0 34px; }
-      .head { gap: 16px; }
-      .head .icon { width: 72px; border-radius: 17px; }
-      .head p { font-size: 17px; }
-      .head .on { font-size: 14px; }
-      .gallery { margin-top: 26px; }
+      .apps { gap: 10px; padding-inline: 10px; }
+      .app { --gutter: 22px; border-radius: 28px; padding: 36px 0 26px; }
+      .headline { margin-top: 22px; }
+      .gallery { margin-top: 32px; }
       .gallery ul { gap: 12px; }
       .gallery img { width: min(62vw, 240px); border-radius: 18px; }
       .paddles, .paddles[hidden] { display: none; }
@@ -188,12 +229,15 @@
       footer li a { padding: 6px 0; }
 
       /* The row label moves above the two platform columns */
+      .board { border-radius: 28px; padding: 24px 18px 8px; }
       thead td { display: none; }
-      thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
-      tbody tr { padding: 18px 0; }
-      tbody th { grid-column: 1 / -1; color: var(--sub); font-size: 14px; padding: 0 0 6px; }
-      tbody td { padding: 0; font-size: 16px; overflow-wrap: break-word; }
-      td small { font-size: 14px; }
+      thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+      thead th { padding: 0 0 16px; }
+      tbody tr { padding: 16px 0; }
+      tbody th { grid-column: 1 / -1; color: var(--sub); font-size: 14px; padding: 0 0 10px; }
+      tbody td { padding: 0; }
+      .tags { gap: 6px; }
+      .tags li { font-size: 13px; padding: 5px 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -216,8 +260,8 @@
     <header class="hero">
       <div class="wrap">
         <p class="status">Available for new projects</p>
-        <h1>Android and iOS&nbsp;apps.<br>From idea to&nbsp;store.</h1>
-        <p class="lead">I’m a mobile developer with more than 8 years on Android, building native apps for both Google&nbsp;Play and the App&nbsp;Store.</p>
+        <h1><span class="tint android">Android</span> and <span class="tint ios">iOS</span>&nbsp;apps.<br>From idea to&nbsp;store.</h1>
+        <p class="lead">I’m a mobile developer with <b>more than 8 years on Android</b>, building native apps for both <b>Google&nbsp;Play</b> and the <b>App&nbsp;Store</b>.</p>
         <div class="actions">
           <a class="pill" href="#contact">Contact</a>
           <a class="more" href="#apps">See the apps</a>
@@ -232,21 +276,32 @@
 
     <section id="apps" aria-labelledby="apps-title">
       <div class="wrap intro">
-        <h2 id="apps-title">Apps you can download today.</h2>
+        <h2 id="apps-title">Apps you can <span class="tint brand-tint">download today.</span></h2>
         <p class="lead">Three products I build and maintain. All free to download.</p>
       </div>
+      <div class="apps">
       <article class="app orbit">
-        <div class="wrap head">
-          <img class="icon" src="assets/home/orbit-icon.webp" width="192" height="192" alt="" loading="lazy">
+        <div class="about">
           <div>
-            <h3>Orbit</h3>
-            <p>Open apps in floating bubbles, right on top of what you’re doing.</p>
-            <p class="on">Android 11 and later</p>
+            <div class="name">
+              <img src="assets/home/orbit-icon.webp" width="192" height="192" alt="" loading="lazy">
+              <div>
+                <h3>Orbit</h3>
+                <p>Android 11 and later</p>
+              </div>
+            </div>
+            <p class="headline">Multitasking,<br><span class="tint">in a floating bubble.</span></p>
+            <p class="lead">Open a chat, a map or a note in a bubble, and stay on the screen you were using.</p>
+            <div class="get">
+              <a class="pill" href="https://play.google.com/store/apps/details?id=co.bubbles" aria-label="Get Orbit on Google Play">Get it on Google&nbsp;Play</a>
+              <a class="more" href="https://orbitbubbles.vercel.app/" aria-label="Orbit website">Visit website</a>
+            </div>
           </div>
-          <div class="links">
-            <a class="more" href="https://play.google.com/store/apps/details?id=co.bubbles" aria-label="Orbit on Google Play">Google Play</a>
-            <a class="more" href="https://orbitbubbles.vercel.app/" aria-label="Orbit website">Website</a>
-          </div>
+          <ul class="points">
+            <li><b>Edge Panel</b>Search, favorites and groups, waiting at the side of your screen.</li>
+            <li><b>App groups</b>Keep the apps you use together, and open them all with one tap.</li>
+            <li><b>Home screen widget</b>Your shortcuts and groups, ready before you open anything.</li>
+          </ul>
         </div>
         <div class="gallery" role="region" aria-label="Orbit screenshots" tabindex="0">
           <ul>
@@ -259,22 +314,32 @@
             <li><img src="assets/home/orbit-7.webp" width="780" height="1386" alt="Edge Panel color styles" loading="lazy"></li>
           </ul>
         </div>
-        <div class="wrap paddles" hidden>
+        <div class="paddles" hidden>
           <button type="button" data-step="-1" aria-label="Previous Orbit screenshots">‹</button>
           <button type="button" data-step="1" aria-label="Next Orbit screenshots">›</button>
         </div>
       </article>
       <article class="app stickio">
-        <div class="wrap head">
-          <img class="icon" src="assets/home/stickio-icon.webp" width="192" height="192" alt="" loading="lazy">
+        <div class="about">
           <div>
-            <h3>Stickio</h3>
-            <p>Turn your photos and drawings into stickers of your own.</p>
-            <p class="on">Android 11 and later</p>
+            <div class="name">
+              <img src="assets/home/stickio-icon.webp" width="192" height="192" alt="" loading="lazy">
+              <div>
+                <h3>Stickio</h3>
+                <p>Android 11 and later</p>
+              </div>
+            </div>
+            <p class="headline">Your photos,<br><span class="tint">now stickers.</span></p>
+            <p class="lead">Start with a photo, a video or a blank page. Finish with something worth sending.</p>
+            <div class="get">
+              <a class="pill" href="https://play.google.com/store/apps/details?id=co.stickers" aria-label="Get Stickio on Google Play">Get it on Google&nbsp;Play</a>
+            </div>
           </div>
-          <div class="links">
-            <a class="more" href="https://play.google.com/store/apps/details?id=co.stickers" aria-label="Stickio on Google Play">Google Play</a>
-          </div>
+          <ul class="points">
+            <li><b>Cut out in a tap</b>Stickio finds the subject in your photo and trims the background.</li>
+            <li><b>Draw your own</b>24 brushes and kaleidoscope symmetry for stickers made by hand.</li>
+            <li><b>Share whole packs</b>Add your stickers to WhatsApp and Telegram.</li>
+          </ul>
         </div>
         <div class="gallery" role="region" aria-label="Stickio screenshots" tabindex="0">
           <ul>
@@ -288,23 +353,33 @@
             <li><img src="assets/home/stickio-8.webp" width="780" height="1386" alt="Tilting sticker board and live wallpaper" loading="lazy"></li>
           </ul>
         </div>
-        <div class="wrap paddles" hidden>
+        <div class="paddles" hidden>
           <button type="button" data-step="-1" aria-label="Previous Stickio screenshots">‹</button>
           <button type="button" data-step="1" aria-label="Next Stickio screenshots">›</button>
         </div>
       </article>
       <article class="app patchfall">
-        <div class="wrap head">
-          <img class="icon" src="assets/home/patchfall-icon.webp" width="192" height="192" alt="" loading="lazy">
+        <div class="about">
           <div>
-            <h3>Patchfall</h3>
-            <p>Catch falling bricks, patch the floor and don’t fall.</p>
-            <p class="on">Android 11 or iOS 16 and later</p>
+            <div class="name">
+              <img src="assets/home/patchfall-icon.webp" width="192" height="192" alt="" loading="lazy">
+              <div>
+                <h3>Patchfall</h3>
+                <p>Android 11 or iOS 16 and later</p>
+              </div>
+            </div>
+            <p class="headline">Catch the blocks.<br><span class="tint">Patch the floor.</span></p>
+            <p class="lead">A cozy voxel arcade game where the ground keeps falling away beneath you.</p>
+            <div class="get">
+              <a class="pill" href="https://play.google.com/store/apps/details?id=com.patchfall.game" aria-label="Get Patchfall on Google Play">Google&nbsp;Play</a>
+              <a class="pill" href="https://apps.apple.com/app/id6837989016" aria-label="Download Patchfall on the App Store">App&nbsp;Store</a>
+            </div>
           </div>
-          <div class="links">
-            <a class="more" href="https://play.google.com/store/apps/details?id=com.patchfall.game" aria-label="Patchfall on Google Play">Google Play</a>
-            <a class="more" href="https://apps.apple.com/app/id6837989016" aria-label="Patchfall on the App Store">App Store</a>
-          </div>
+          <ul class="points">
+            <li><b>Five magic blocks</b>Blast, ice, vines, magnets and portals, each with its own trick.</li>
+            <li><b>Weather that fights back</b>Storms, meteors, blizzards and eruptions break up the floor.</li>
+            <li><b>One game, two platforms</b>The same C++ core, drawn with OpenGL ES on Android and Metal on iOS.</li>
+          </ul>
         </div>
         <div class="gallery" role="region" aria-label="Patchfall screenshots" tabindex="0">
           <ul>
@@ -318,48 +393,53 @@
             <li><img src="assets/home/patchfall-8.webp" width="780" height="1696" alt="New block themes" loading="lazy"></li>
           </ul>
         </div>
-        <div class="wrap paddles" hidden>
+        <div class="paddles" hidden>
           <button type="button" data-step="-1" aria-label="Previous Patchfall screenshots">‹</button>
           <button type="button" data-step="1" aria-label="Next Patchfall screenshots">›</button>
         </div>
       </article>
+      </div>
     </section>
 
     <dl class="wrap figures">
-      <div><dt>years of Android development</dt><dd>8+</dd></div>
-      <div><dt>projects completed</dt><dd>20+</dd></div>
-      <div><dt>native platforms: Android and&nbsp;iOS</dt><dd>2</dd></div>
+      <div><dt>years of Android development</dt><dd><span class="tint android">8+</span></dd></div>
+      <div><dt>projects completed</dt><dd><span class="tint warm">20+</span></dd></div>
+      <div><dt>native platforms: Android and&nbsp;iOS</dt><dd><span class="tint ios">2</span></dd></div>
     </dl>
 
     <section id="skills" class="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <div class="intro">
-          <h2 id="skills-title">Two platforms. The right tools for each.</h2>
-          <p class="lead">Native code on both sides, built with each platform’s own frameworks.</p>
+          <h2 id="skills-title">Two platforms. <span class="tint brand-tint">The right tools for each.</span></h2>
+          <p class="lead">The modern Google and Apple stacks, from <b>Jetpack Compose</b> to <b>SwiftUI</b>.</p>
         </div>
-        <table>
+        <div class="board"><table>
           <thead>
-            <tr><td></td><th scope="col">Android</th><th scope="col">iOS</th></tr>
+            <tr><td></td><th scope="col"><span class="tint android">Android</span></th><th scope="col"><span class="tint ios">iOS</span></th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Languages</th><td>Kotlin, Java<small>C++ with the NDK</small></td><td>Swift<small>Objective-C++ and C++</small></td></tr>
-            <tr><th scope="row">Interface</th><td>Jetpack Compose<small>Material Design</small></td><td>SwiftUI, UIKit</td></tr>
-            <tr><th scope="row">Architecture</th><td>MVVM, Clean Architecture<small>Multi-module, Hilt</small></td><td>MVI, Clean Architecture<small>Multi-module with Swift Package</small></td></tr>
-            <tr><th scope="row">Concurrency</th><td>Coroutines, Flow</td><td>async/await, Observation</td></tr>
-            <tr><th scope="row">Data</th><td>Room, SQLite, DataStore<small>Retrofit, REST API</small></td><td>GRDB, SQLite<small>Firebase Firestore</small></td></tr>
-            <tr><th scope="row">System features</th><td>Widgets, notifications, Bubbles</td><td>WidgetKit, App Intents, notifications</td></tr>
-            <tr><th scope="row">Graphics and games</th><td>OpenGL ES<small>Google Play Games</small></td><td>Metal<small>Game Center</small></td></tr>
-            <tr><th scope="row">Payments</th><td>Google Play Billing</td><td>StoreKit 2</td></tr>
-            <tr><th scope="row">Analytics and ads</th><td>Firebase, AdMob</td><td>Firebase, AdMob</td></tr>
-            <tr><th scope="row">Release</th><td>Google Play Console<small>Git, CI/CD</small></td><td>App Store Connect<small>Git, Xcode</small></td></tr>
+            <tr><th scope="row">Languages</th><td><ul class="tags"><li class="violet">Kotlin</li><li class="red">Java</li><li class="indigo">C++</li><li class="green">NDK</li></ul></td><td><ul class="tags"><li class="orange">Swift</li><li class="teal">Objective-C</li><li class="blue">Objective-C++</li><li class="indigo">C++</li></ul></td></tr>
+            <tr><th scope="row">Interface</th><td><ul class="tags"><li class="green">Jetpack Compose</li><li class="violet">Material 3</li><li class="blue">Android Views</li><li class="orange">Navigation</li><li class="pink">Adaptive Layouts</li></ul></td><td><ul class="tags"><li class="blue">SwiftUI</li><li class="teal">UIKit</li><li class="amber">Auto Layout</li><li class="red">Core Animation</li><li class="indigo">SF Symbols</li></ul></td></tr>
+            <tr><th scope="row">Architecture</th><td><ul class="tags"><li class="pink">MVVM</li><li class="amber">MVI</li><li class="teal">Clean Architecture</li><li class="indigo">Multi-module</li><li class="green">Hilt</li></ul></td><td><ul class="tags"><li class="pink">MVVM</li><li class="amber">MVI</li><li class="teal">Clean Architecture</li><li class="indigo">Multi-module</li><li class="orange">Swift Package Manager</li></ul></td></tr>
+            <tr><th scope="row">Concurrency</th><td><ul class="tags"><li class="violet">Coroutines</li><li class="blue">Flow</li><li class="orange">WorkManager</li></ul></td><td><ul class="tags"><li class="orange">async/await</li><li class="green">Actors</li><li class="pink">Combine</li><li class="violet">Observation</li></ul></td></tr>
+            <tr><th scope="row">Data</th><td><ul class="tags"><li class="green">Room</li><li class="blue">SQLite</li><li class="amber">DataStore</li><li class="teal">Paging</li></ul></td><td><ul class="tags"><li class="orange">SwiftData</li><li class="red">Core Data</li><li class="blue">SQLite</li><li class="indigo">Keychain</li><li class="violet">CloudKit</li></ul></td></tr>
+            <tr><th scope="row">Networking</th><td><ul class="tags"><li class="green">Retrofit</li><li class="pink">OkHttp</li><li class="amber">Ktor</li><li class="indigo">REST API</li></ul></td><td><ul class="tags"><li class="teal">URLSession</li><li class="red">Codable</li><li class="indigo">REST API</li></ul></td></tr>
+            <tr><th scope="row">System features</th><td><ul class="tags"><li class="indigo">Glance Widgets</li><li class="red">Notifications</li><li class="green">Bubbles</li><li class="blue">App Shortcuts</li><li class="orange">Quick Settings</li></ul></td><td><ul class="tags"><li class="violet">WidgetKit</li><li class="red">Notifications</li><li class="green">Live Activities</li><li class="pink">App Intents</li><li class="amber">Dynamic Island</li></ul></td></tr>
+            <tr><th scope="row">Camera and media</th><td><ul class="tags"><li class="teal">CameraX</li><li class="red">Media3</li><li class="indigo">Photo Picker</li></ul></td><td><ul class="tags"><li class="blue">AVFoundation</li><li class="orange">PhotosUI</li><li class="violet">Core Image</li></ul></td></tr>
+            <tr><th scope="row">On-device AI</th><td><ul class="tags"><li class="green">ML Kit</li><li class="pink">LiteRT</li><li class="amber">Gemini Nano</li></ul></td><td><ul class="tags"><li class="teal">Core ML</li><li class="red">Vision</li><li class="indigo">Foundation Models</li></ul></td></tr>
+            <tr><th scope="row">Graphics and games</th><td><ul class="tags"><li class="blue">OpenGL ES</li><li class="orange">Canvas</li><li class="green">Play Games</li></ul></td><td><ul class="tags"><li class="violet">Metal</li><li class="green">SpriteKit</li><li class="amber">Core Graphics</li><li class="pink">Game Center</li></ul></td></tr>
+            <tr><th scope="row">Payments</th><td><ul class="tags"><li class="green">Play Billing</li><li class="amber">Subscriptions</li><li class="pink">In-app Purchases</li></ul></td><td><ul class="tags"><li class="blue">StoreKit 2</li><li class="amber">Subscriptions</li><li class="pink">In-app Purchases</li></ul></td></tr>
+            <tr><th scope="row">Analytics and ads</th><td><ul class="tags"><li class="amber">Firebase</li><li class="orange">Crashlytics</li><li class="red">AdMob</li></ul></td><td><ul class="tags"><li class="amber">Firebase</li><li class="orange">Crashlytics</li><li class="red">AdMob</li></ul></td></tr>
+            <tr><th scope="row">Testing and speed</th><td><ul class="tags"><li class="teal">JUnit</li><li class="red">Espresso</li><li class="indigo">Macrobenchmark</li><li class="blue">Baseline Profiles</li></ul></td><td><ul class="tags"><li class="orange">XCTest</li><li class="violet">Swift Testing</li><li class="green">Instruments</li><li class="pink">MetricKit</li></ul></td></tr>
+            <tr><th scope="row">Release</th><td><ul class="tags"><li class="teal">Android Studio</li><li class="amber">Gradle</li><li class="red">R8</li><li class="green">Play Console</li><li class="teal">CI/CD</li></ul></td><td><ul class="tags"><li class="blue">Xcode</li><li class="orange">TestFlight</li><li class="indigo">App Store Connect</li><li class="teal">CI/CD</li></ul></td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
     <section id="services" class="wrap" aria-labelledby="services-title">
       <div class="intro">
-        <h2 id="services-title">How I can help.</h2>
+        <h2 id="services-title">How I can <span class="tint brand-tint">help.</span></h2>
         <p class="lead">Start a new app, or make the one you have better.</p>
       </div>
       <ul class="services">
@@ -374,7 +454,7 @@
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="contact-title">Have an app in mind?</h2>
+        <h2 id="contact-title">Have an <span class="tint brand-tint">app in mind?</span></h2>
         <p class="lead">Send me a few lines about what you want to build and which platforms you need.</p>
         <a class="pill" href="mailto:namhs.mobile@gmail.com">Send an email</a>
         <p class="mail">namhs.mobile@gmail.com</p>
