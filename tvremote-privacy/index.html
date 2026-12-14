@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for TV Remote by wnamhs, for iOS and Android. It collects no personal data: no account, no analytics, no ads, no third-party SDKs. It talks only to TVs on your own network and to the App Store or Google Play.">
+  <link rel="canonical" href="https://wikivn.github.io/tvremote-privacy/">
+  <title>TV Remote Privacy Policy — wikivn</title>
+  <link rel="icon" href="assets/logo.png">
+  <meta name="theme-color" content="#f8f9fa">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#policy">Skip to policy</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="logo" href="../"><img src="assets/logo.png" alt="" width="45" height="45">TV Remote</a>
+      <a class="back-link" href="../">wikivn <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+
+  <header class="container">
+    <div class="eyebrow">TV Remote for iOS and Android</div>
+    <h1>Privacy <span class="gradient">Policy</span></h1>
+    <p class="intro">
+      TV Remote turns your phone into a remote for the TVs and TV boxes on your home network. This policy explains what the app keeps, where it keeps it, and who can see it: in short, it stays on your phone.
+    </p>
+    <div class="meta">
+      <span><strong>Effective:</strong> December 14, 2026</span>
+      <span><strong>Application ID:</strong> co.remote (App Store and Google Play)</span>
+      <span><strong>Developer:</strong> wnamhs</span>
+    </div>
+  </header>
+
+  <main class="container" id="policy">
+    <div class="summary" aria-label="Privacy Policy summary">
+      <div class="summary-item">
+        <strong>No personal data</strong>
+        <span>No account, no analytics, no advertising, no crash reporting and no third-party SDKs. Nothing is sent to us.</span>
+      </div>
+      <div class="summary-item">
+        <strong>Only your own network</strong>
+        <span>The app talks to TVs on your Wi-Fi and to the App Store or Google Play for purchases. No server of ours or anyone else's.</span>
+      </div>
+      <div class="summary-item">
+        <strong>Kept on your phone</strong>
+        <span>Your TVs and their pairing keys stay in the app's private storage, out of backups, and go when you uninstall it.</span>
+      </div>
+    </div>
+
+    <div class="policy-layout">
+      <aside class="contents">
+        <details open>
+          <summary>On this page</summary>
+          <nav aria-label="Privacy Policy contents"><a href="#overview"><span>01</span>Overview</a>
+<a href="#network"><span>02</span>What the app does on the network</a>
+<a href="#purchases"><span>03</span>Purchases</a>
+<a href="#storage"><span>04</span>What is stored, and where</a>
+<a href="#permissions"><span>05</span>Permissions</a>
+<a href="#children"><span>06</span>Children’s privacy</a>
+<a href="#rights"><span>07</span>Your rights</a>
+<a href="#changes"><span>08</span>Changes to this Privacy Policy</a>
+<a href="#contact"><span>09</span>Contact</a></nav>
+        </details>
+      </aside>
+    <article>
+      <section id="overview">
+        <h2>1. Overview</h2>
+        <p>This is the Privacy Policy of TV Remote (“the app”, shown on your phone as “Remote”) on iOS and Android, made by <strong>wnamhs</strong> (“we”, “us”).</p>
+        <p>The app collects no personal data. It has no account, no analytics, no advertising, no crash reporting and no third-party SDKs. It talks only to TVs and TV boxes on your own local network, and to the App Store or Google Play for purchases. Nothing is sent to us.</p>
+        <p>The app’s <a href="../tvremote-terms/">Terms of Use</a> cover everything else about using it.</p>
+      </section>
+
+      <section id="network">
+        <h2>2. What the app does on the network</h2>
+        <ul>
+          <li><strong>Finds TVs</strong> on the Wi-Fi network you are connected to, using SSDP, Bonjour/DNS-SD and, when those stay silent or you ask for a full scan, a connection attempt to known TV control ports on the addresses of your local subnet.</li>
+          <li><strong>Controls the TV you choose</strong> by connecting to it directly over the local network, in the TV’s own protocol (for example Google TV / Android TV, Fire TV, Apple TV, Samsung, LG webOS, Roku, Sony, Vizio, Philips, Panasonic, DLNA).</li>
+          <li><strong>Turns a TV on</strong> with a Wake-on-LAN packet on the local network, where the phone allows it.</li>
+          <li><strong>Contacts no server of ours or of anyone else.</strong> Where a TV offers an encrypted connection, the app uses it and remembers the TV’s certificate the first time, so a swapped certificate is detected later. Some TVs only speak unencrypted HTTP or WebSocket inside your network.</li>
+        </ul>
+      </section>
+
+      <section id="purchases">
+        <h2>3. Purchases</h2>
+        <p>Remote Pro is sold through the App Store (iOS) or Google Play (Android). Apple or Google handle the payment and your account; we never see your name, email address, payment details or Apple ID / Google account.</p>
+        <p>The app only reads, from the store on your device, whether Remote Pro is active and until when, and keeps that answer on the device so it opens on the right screen.</p>
+      </section>
+
+      <section id="storage">
+        <h2>4. What is stored, and where</h2>
+        <p>Everything stays on your device, in the app’s private storage. It is deleted when you uninstall the app, and a TV’s data is deleted when you tap “Forget”.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Data</th><th>Why</th><th>Where</th></tr></thead>
+            <tbody>
+            <tr><td>Your TVs: name, brand, model, IP address, port, protocol, MAC address, device identifiers the TV announces</td><td>Reconnect, follow a TV whose address changed, turn it on with Wake-on-LAN</td><td>App-private file. On iOS, encrypted by file protection and excluded from iCloud and computer backups; on Android, excluded from backup and device transfer</td></tr>
+            <tr><td>Pairing data per TV: access tokens, a pre-shared key you typed, the TV certificate’s fingerprint, the chosen infrared code set</td><td>Reconnect without pairing again; detect a swapped certificate</td><td>The same file</td></tr>
+            <tr><td>The app’s own identity key and certificate (RSA)</td><td>Prove to Android TV and ADB devices that this is the app you approved</td><td>iOS Keychain (this device only, never in backups) / Android Keystore (cannot be exported)</td></tr>
+            <tr><td>Settings: language, haptics, phone volume buttons, whether the introduction was shown, Remote Pro status</td><td>Remember your choices</td><td>App-private preferences</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>None of this leaves the device, except that a TV’s token or key is sent to the TV that issued or requires it.</p>
+      </section>
+
+      <section id="permissions">
+        <h2>5. Permissions</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+            <tbody>
+            <tr><td>Local network (iOS prompt; Android <code>ACCESS_LOCAL_NETWORK</code> on Android 17 and later)</td><td>Find and control TVs on your network; without it the app cannot see any TV</td></tr>
+            <tr><td>Internet (Android <code>INTERNET</code>)</td><td>Android requires it for any connection, including to TVs on your local network; no internet host is contacted</td></tr>
+            <tr><td>Wi-Fi and network state (Android)</td><td>Know whether you are on Wi-Fi and which local subnet to scan; not used for location</td></tr>
+            <tr><td>Wi-Fi multicast (Android <code>CHANGE_WIFI_MULTICAST_STATE</code>)</td><td>Receive TV discovery replies, which Android filters out otherwise</td></tr>
+            <tr><td>Infrared (Android <code>TRANSMIT_IR</code>)</td><td>Send remote-control codes on phones with an IR blaster</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The app does not use location, contacts, camera, microphone, photos, notifications or advertising identifiers, and does not track you across apps or websites.</p>
+      </section>
+
+      <section id="children">
+        <h2>6. Children’s privacy</h2>
+        <p>The app is suitable for a general audience. It is not directed at children and collects no data from anyone.</p>
+      </section>
+
+      <section id="rights">
+        <h2>7. Your rights</h2>
+        <p>Because we hold no data about you, there is nothing for us to access, correct, export or delete. You can delete everything the app keeps by uninstalling it.</p>
+      </section>
+
+      <section id="changes">
+        <h2>8. Changes to this Privacy Policy</h2>
+        <p>If this policy changes, the new version is published on this page with a new effective date.</p>
+      </section>
+
+      <section id="contact">
+        <h2>9. Contact</h2>
+        <p>For questions about privacy, contact wnamhs:</p>
+        <a class="contact" href="mailto:namhs.mobile@gmail.com">namhs.mobile@gmail.com</a>
+      </section>
+    </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container"><span>© 2026 wnamhs · TV Remote Privacy Policy</span><a href="../tvremote-terms/">Terms of Use <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
